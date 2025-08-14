@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSS Positioning — All 5 Types Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <div><strong>Positioning Demo</strong></div>
+    <nav>
+      <a href="#static">static</a> ·
+      <a href="#relative">relative</a> ·
+      <a href="#absolute">absolute</a> ·
+      <a href="#sticky">sticky</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>CSS Positioning — Clear Examples</h1>
+
+    <section id="static" class="grid">
+      <div class="card">
+        <h2>1) static (default)</h2>
+        <div class="static-box">
+          This box is <strong>static</strong>. Top/left won’t move it.
+        </div>
+      </div>
+
+      <div id="relative" class="card">
+        <h2>2) relative (nudge + keeps space)</h2>
+        <div class="relative-box">
+          I’m <strong>relative</strong> and nudged <code>top:10px</code>, <code>left:12px</code>.
+        </div>
+        <p class="relative-note">Notice the original space is still reserved (contents below don’t jump up).</p>
+      </div>
+
+      <div id="absolute" class="card">
+        <h2>3) absolute (inside a positioned parent)</h2>
+        <div class="relative-parent">
+          Parent is <code>position: relative</code>.
+          <span class="abs-badge">NEW</span>
+          <p style="margin-top: 2.5rem;">
+            The orange badge is <code>position: absolute</code> with <code>top/right</code>.
+            It’s placed relative to this parent, and it doesn’t push text around.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sticky" class="card sticky-wrap">
+      <div class="sticky-title">4) sticky (sticks under the fixed header)</div>
+      <div class="sticky-content">
+        <p>Scroll inside this box to see the green title stick. It behaves like <em>relative</em> until it reaches the top offset, then behaves like <em>fixed</em>.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum et tincidunt nibh. Quisque nec sem id metus fermentum gravida. Proin gravida luctus lorem, sit amet dictum ante rhoncus vitae.</p>
+        <p>Aliquam erat volutpat. Vivamus efficitur commodo justo, nec hendrerit nisi malesuada a. Nulla facilisi. Integer efficitur imperdiet elit, quis luctus lorem sollicitudin sed.</p>
+        <p>Morbi lacinia tempor urna, vitae interdum mauris molestie nec. Donec laoreet, augue at consectetur accumsan, arcu odio rutrum arcu, a iaculis velit ipsum eget felis.</p>
+        <p>Etiam nec nibh id augue pharetra porta. Integer scelerisque venenatis quam, ac molestie purus convallis sed. Duis vel nulla blandit, aliquam lacus in, cursus mi.</p>
+        <p>Donec pulvinar, augue at mattis porttitor, mi quam tempor libero, id bibendum justo nisi a libero. Pellentesque a aliquam arcu. Ut ac nibh mi.</p>
+        <p>Curabitur pretium, mi eu dictum tempor, arcu lorem semper nunc, vitae faucibus justo odio sit amet eros.</p>
+      </div>
+    </section>
+
+    <p style="margin-top:2rem">
+      That’s all five: <strong>static</strong>, <strong>relative</strong>, <strong>absolute</strong>, <strong>fixed</strong> (header & button), and <strong>sticky</strong>.
+    </p>
+  </main>
+
+  <!-- Fixed floating button -->
+  <a href="#static" class="to-top">↑ Top</a>
+</body>
+</html>
